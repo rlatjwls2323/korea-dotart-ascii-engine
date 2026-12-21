@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "snowglobe",
+    "date": "2026-12-18",
+    "title": "2K Arctic Aurora 3D ASCII Snow Globe",
+    "title_kr": "2K 북극 오로라 3D ASCII 스노우볼",
+    "resolution": "1440×2560 (2K QHD · 52,992 ASCII chars)",
+    "duration": "18s",
+    "drop_t": "0:05.0",
+    "gif": "assets/showcase/snowglobe_aurora.gif",
+    "cover": "assets/showcase/snowglobe_cover_global.png",
+    "compare": "assets/showcase/snowglobe_compare.png",
+    "source": "src/snowglobe_3d_ascii.py",
+    "highlights": "Fresnel glass dome · 3-color Northern Lights curtain · 4-pt tracked flares · 640 swirling 3D snow particles"
+  },
+  {
+    "slug": "christmas_window",
+    "date": "2026-12-16",
+    "title": "Cozy Winter Window Reveal",
+    "title_kr": "겨울밤 창가 도트아트 점등 리빌",
+    "resolution": "1080×1920 (Full HD)",
+    "duration": "16s",
+    "drop_t": "0:05.0",
+    "gif": "assets/showcase/christmas_window.gif",
+    "cover": "assets/showcase/christmas_window_global.png",
+    "compare": "",
+    "source": "src/christmas_reveal.py",
+    "highlights": "Falling snow · cozy window lights beat-drop reveal · live code typing"
+  },
+  {
+    "slug": "hangang_lotte",
+    "date": "2026-12-15",
+    "title": "Seoul Han River Sunset — Lotte World Tower",
+    "title_kr": "뚝섬 한강 노을 · 롯데월드타워",
+    "resolution": "1080×1920 (Full HD)",
+    "duration": "20s",
+    "drop_t": "0:13.5",
+    "gif": "assets/showcase/hangang_lotte.gif",
+    "cover": "assets/showcase/hangang_lotte_global.png",
+    "compare": "",
+    "source": "src/hangang_sunset.py",
+    "highlights": "Procedural water ripples · passing Subway Line 2 train · warm sunset reflection"
+  },
+  {
+    "slug": "hangang_yeouido",
+    "date": "2026-12-15",
+    "title": "Seoul Han River Sunset — Yeouido 63",
+    "title_kr": "노들섬 여의도 63빌딩 · 한강철교 노을",
+    "resolution": "1080×1920 (Full HD)",
+    "duration": "20s",
+    "drop_t": "0:16.7",
+    "gif": "",
+    "cover": "assets/showcase/hangang_yeouido_global.png",
+    "compare": "",
+    "source": "src/hangang_sunset.py",
+    "highlights": "Yeouido skyline · Han River Railway Bridge · animated water shimmer"
+  }
+]

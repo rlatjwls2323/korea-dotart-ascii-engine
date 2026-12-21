@@ -1,0 +1,31 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Generated outputs & queues
+output/
+release_queue/
+scratch/
+*.log
+
+# Large videos (uploaded to GitHub Releases instead of Git history)
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Local/private assets & copyrighted third-party references
+*_source.jpg
+*_source.png
+*berserk*
+*.local.*
+.env
+
+# OS & temp files
+.DS_Store
+Thumbs.db
+desktop.ini
+(3
