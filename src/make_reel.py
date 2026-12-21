@@ -61,23 +61,45 @@ BUILTIN_PRESETS: dict[str, dict[str, Any]] = {
         "sub_poster": "파이썬 2K 북극 오로라 · 소용돌이 눈보라",
         "drop_t": 5.0,
         "seconds": 18.0,
+        "cta_keyword": "snow",
         "audio_recs": [
+            "Wham! - Last Christmas (Pudding Mix)",
+            "Cigarettes After Sex - Apocalypse",
             "The Polar Express - Believe",
             "Laufey - Winter Wonderland",
-            "Sabrina Carpenter - white xmas",
-            "Deck The Halls (Jazz Instrumental)",
         ],
         "caption": (
-            "Wait for 0:05… coded a real-time 2K 3D ASCII Aurora snow globe from scratch in Python 🌌❄️\n"
-            "52,992 ASCII characters, flowing Northern Lights inside a Fresnel glass dome, glowing alpine cabin & 640 swirling 3D snow particles — pure NumPy math, zero 3D engine.\n"
-            "What should I build inside the next snow globe? 👇\n\n"
-            "0:05 어두운 북극밤이 3색 오로라와 황금빛 오두막 눈보라로 터지는 2K 3D 아스키아트 스노우볼, 파이썬 코드로 직접 구현했습니다 🌌✨\n"
-            "다음에 스노우볼 안에 넣어보고 싶은 풍경·캐릭터를 댓글로 남겨주세요!\n\n"
-            "#snowglobe #aurora #asciiart #python #3d #creativecoding #christmas #codingart #오로라 #스노우볼 #아스키아트 #바이브코딩"
+            'Comment "snow" and I\'ll send you the Python code! 🌌❄️\n'
+            '("snow" 댓글 남겨주시면 2K 파이썬 코드 링크 바로 보내드려요!)\n\n'
+            "#asciiart #python #christmas #aurora #creativecoding"
         ),
         "pinned_comment": (
-            "Pure Python + NumPy rendered in 2K (52,992 ASCII chars, zero Blender/Unity) 🌌 Drop your next 3D idea below!\n"
-            "순수 파이썬 코드로만 2K 렌더링했습니다! 다음 주제 추천받아요 👇"
+            "52,992 ASCII chars · Pure Python + NumPy (zero Blender/Unity) ✨\n"
+            "Source code on GitHub -> link in bio! What should I code next? 👇"
+        ),
+    },
+    "hanriver_4seasons": {
+        "title_kr": "서울 한강 사계절 모핑 & 고양이",
+        "title_en": "4 SEASONS",
+        "title_en2": "IN PYTHON",
+        "sub_global": "PYTHON | 한강 사계절 모핑 & 고양이",
+        "sub_poster": "봄·여름·가을·겨울 한강과 벤치 고양이 · Python",
+        "drop_t": 5.0,
+        "seconds": 20.0,
+        "cta_keyword": "seasons",
+        "audio_recs": [
+            "Cigarettes After Sex - Apocalypse",
+            "wave to earth - seasons",
+            "wave to earth - love.",
+        ],
+        "caption": (
+            "Watching Seoul change across 4 seasons with a little cat 🐱🌸☀️🍁❄️\n"
+            'Comment "seasons" and I\'ll send you the Python code!\n\n'
+            "#asciiart #python #seoul #cat #creativecoding"
+        ),
+        "pinned_comment": (
+            "52,992 ASCII chars · 4 seasons & 4 seasonal cat outfits in one pure Python script ✨\n"
+            "Which outfit fits the cat best? Spring / Summer / Autumn / Winter? 👇"
         ),
     },
     "christmas3d": {
@@ -156,6 +178,13 @@ def load_scene_app(scene_name: str, scene_file: str | None, drop_t: float) -> tu
     d_val = drop_t if drop_t > 0 else float(preset.get("drop_t", 5.0))
     if scene_name == "snowglobe":
         return sg.SnowGlobe3DApp(drop_t=d_val, show_code=True, reels_hd=True), preset
+    if scene_name == "hanriver_4seasons":
+        sc_path = SRC_DIR / "scenes" / "scene_hanriver_4seasons.py"
+        spec = importlib.util.spec_from_file_location("scene_hanriver_4seasons", sc_path)
+        assert spec is not None and spec.loader is not None
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod.create_app(drop_t=d_val, reels_hd=True), preset
     if scene_name == "christmas3d":
         return a3d.Ascii3DApp(drop_t=d_val, show_code=True, reels_hd=True), preset
     if scene_name == "christmas":
@@ -206,7 +235,7 @@ def write_text_pack(out_dir: Path, preset: dict[str, Any], topic: str, drop_t: f
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="@korea_dotart 2단계 승인제 릴스 자동화 파이프라인 (샘플 GIF 검수 필수)")
-    parser.add_argument("--scene", default="snowglobe", help="내장 씬 이름 (snowglobe / christmas3d / christmas / lotte / yeouido) 또는 슬러그")
+    parser.add_argument("--scene", default="snowglobe", help="내장 씬 이름 (snowglobe / hanriver_4seasons / christmas3d / christmas / lotte / yeouido) 또는 슬러그")
     parser.add_argument("--scene-file", type=str, default=None, help="외부 플러그인 scene_*.py 경로")
     parser.add_argument("--topic", type=str, default=None, help="표시용 주제 이름")
     parser.add_argument("--stage", choices=("sample", "full"), default="sample", help="sample: 샘플 GIF+비교시트(기본) / full: 최종 2K 패키지")

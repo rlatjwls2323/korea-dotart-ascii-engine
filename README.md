@@ -60,6 +60,7 @@ flowchart LR
 <!-- GALLERY_START -->
 | Preview | Work | Specs | Source |
 | :---: | :--- | :--- | :--- |
+| <img src="assets/showcase/hanriver_4seasons.gif" width="180" alt="Seoul Han River — 4 Seasons & Cat" /> | **Seoul Han River — 4 Seasons & Cat**<br>서울 한강 사계절 모핑 & 벤치 고양이<br><sub>3-layer Seoul skyline & Olympic Bridge pylon · Lotte World Tower · bare snow-dusted winter twigs · 4 seasonal cat outfits</sub> | `1440×2560 (2K QHD · 52,992 ASCII chars)`<br>`20s` · drop `0:05.0`<br>`2026-12-22` | [`src/scenes/scene_hanriver_4seasons.py`](src/scenes/scene_hanriver_4seasons.py) |
 | <img src="assets/showcase/snowglobe_aurora.gif" width="180" alt="2K Arctic Aurora 3D ASCII Snow Globe" /> | **2K Arctic Aurora 3D ASCII Snow Globe**<br>2K 북극 오로라 3D ASCII 스노우볼<br><sub>Fresnel glass dome · 3-color Northern Lights curtain · 4-pt tracked flares · 640 swirling 3D snow particles</sub> | `1440×2560 (2K QHD · 52,992 ASCII chars)`<br>`18s` · drop `0:05.0`<br>`2026-12-18` | [`src/snowglobe_3d_ascii.py`](src/snowglobe_3d_ascii.py) |
 | <img src="assets/showcase/christmas_window.gif" width="180" alt="Cozy Winter Window Reveal" /> | **Cozy Winter Window Reveal**<br>겨울밤 창가 도트아트 점등 리빌<br><sub>Falling snow · cozy window lights beat-drop reveal · live code typing</sub> | `1080×1920 (Full HD)`<br>`16s` · drop `0:05.0`<br>`2026-12-16` | [`src/christmas_reveal.py`](src/christmas_reveal.py) |
 | <img src="assets/showcase/hangang_lotte.gif" width="180" alt="Seoul Han River Sunset — Lotte World Tower" /> | **Seoul Han River Sunset — Lotte World Tower**<br>뚝섬 한강 노을 · 롯데월드타워<br><sub>Procedural water ripples · passing Subway Line 2 train · warm sunset reflection</sub> | `1080×1920 (Full HD)`<br>`20s` · drop `0:13.5`<br>`2026-12-15` | [`src/hangang_sunset.py`](src/hangang_sunset.py) |
@@ -78,9 +79,11 @@ korea-dotart-ascii-engine/
 ├── requirements.txt           # numpy, pygame-ce, pillow, imageio-ffmpeg
 ├── portfolio_gallery.json     # Structured gallery metadata for auto-updates
 ├── src/
-│   ├── engine_core.py         # 2K QHD shared renderer, bloom, flares & GIF gate
+│   ├── engine_core.py         # 2K QHD shared renderer, watermark, bloom, flares & GIF gate
 │   ├── make_reel.py           # 2-stage CLI orchestrator (--stage sample | full)
 │   ├── snowglobe_3d_ascii.py  # Flagship 2K Arctic Aurora 3D ASCII Snow Globe
+│   ├── scenes/
+│   │   └── scene_hanriver_4seasons.py  # 2K Seoul Han River 4-seasons morph + seasonal cat
 │   ├── ascii_3d_engine.py     # Universal Wavefront .obj 3D ASCII loader & engine
 │   ├── christmas_reveal.py    # 2D cozy winter window pixel art reveal
 │   ├── hangang_sunset.py      # Seoul Han River sunset dot art (Lotte / Yeouido)

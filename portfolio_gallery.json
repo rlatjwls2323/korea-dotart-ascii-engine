@@ -1,5 +1,19 @@
 [
   {
+    "slug": "hanriver_4seasons",
+    "date": "2026-12-22",
+    "title": "Seoul Han River — 4 Seasons & Cat",
+    "title_kr": "서울 한강 사계절 모핑 & 벤치 고양이",
+    "resolution": "1440×2560 (2K QHD · 52,992 ASCII chars)",
+    "duration": "20s",
+    "drop_t": "0:05.0",
+    "gif": "assets/showcase/hanriver_4seasons.gif",
+    "cover": "assets/showcase/hanriver_4seasons_art_only.png",
+    "compare": "",
+    "source": "src/scenes/scene_hanriver_4seasons.py",
+    "highlights": "3-layer Seoul skyline & Olympic Bridge pylon · Lotte World Tower · bare snow-dusted winter twigs · 4 seasonal cat outfits"
+  },
+  {
     "slug": "snowglobe",
     "date": "2026-12-18",
     "title": "2K Arctic Aurora 3D ASCII Snow Globe",
@@ -8,7 +22,7 @@
     "duration": "18s",
     "drop_t": "0:05.0",
     "gif": "assets/showcase/snowglobe_aurora.gif",
-    "cover": "assets/showcase/snowglobe_cover_global.png",
+    "cover": "assets/showcase/snowglobe_cover_art_only.png",
     "compare": "assets/showcase/snowglobe_compare.png",
     "source": "src/snowglobe_3d_ascii.py",
     "highlights": "Fresnel glass dome · 3-color Northern Lights curtain · 4-pt tracked flares · 640 swirling 3D snow particles"

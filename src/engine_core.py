@@ -368,7 +368,7 @@ def export_sample_gif(
     post_sec: float = 3.0,
     fps: int = 10,
     width: int = 450,
-    add_badge: bool = True,
+    add_badge: bool = False,
 ) -> Path:
     """1단계 시각 검수용 경량 애니메이션 GIF (Before -> 비트 드롭 -> Highlight 전환 확인)."""
     out = Path(out_path)
@@ -620,6 +620,17 @@ class Ascii2KRenderer:
     def render_frame(self, t: float, paused: bool = False) -> pygame.Surface:
         char_buf, rgb_buf, stats = self.scene.render_ascii_buffers(t)
         art_surf = self.render_ascii_surface(char_buf, rgb_buf, stats)
+
+        # 아트 영역 좌하단 리포스트 방지용 미니멀 핸들 + 우상단 타임코드 (아이폰 세이프존 내)
+        if self.reels_hd:
+            wm_font = self._load_font(("cascadiamonoregular", "consolas", "couriernew"), 20)
+            wm_l = wm_font.render("@korea_dotart", True, (186, 200, 224))
+            wm_l.set_alpha(150)
+            art_surf.blit(wm_l, (self.pad_x, self.art_h - wm_l.get_height() - 18))
+            wm_r = wm_font.render(f"t {t:05.2f}s", True, (156, 170, 198))
+            wm_r.set_alpha(130)
+            art_surf.blit(wm_r, (self.art_w - wm_r.get_width() - self.pad_x, 124))
+
         if not self.show_code:
             return art_surf
 
