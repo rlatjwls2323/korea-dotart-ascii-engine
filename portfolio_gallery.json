@@ -1,5 +1,19 @@
 [
   {
+    "slug": "midnight_snow_express",
+    "date": "2026-12-23",
+    "title": "Midnight Snow Express — Seoul 2027 (6-Shot PS1 3D)",
+    "title_kr": "눈 내리는 12월의 심야 서울 기차 (6컷 로우폴리 3D)",
+    "resolution": "1440×2560 (2K QHD · OpenGL 3.3 · 27,592 tris)",
+    "duration": "23s",
+    "drop_t": "0:14.4",
+    "gif": "assets/showcase/midnight_snow_express.gif",
+    "cover": "assets/showcase/midnight_snow_express_global.png",
+    "compare": "",
+    "source": "src/midnight_snow_express_3d.py",
+    "highlights": "6-shot PS1 Low-Poly 3D · spoked steam locomotive · Christmas cabin & tree · straw-sipping cocoa cat · Lotte World Tower · GOODBYE 2026 -> 2027 fireworks"
+  },
+  {
     "slug": "hanriver_4seasons",
     "date": "2026-12-22",
     "title": "Seoul Han River — 4 Seasons & Cat",
